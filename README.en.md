@@ -986,7 +986,7 @@ The Git history of this repository starts with the first upload on 2026-12-28. E
 - Added the Korean `README.md` and the English `README.en.md`.
 - Added three screen pictures in `docs/images/`.
 - Corrected Windows-only statements in `NOTICE` (winget, Scoop, Edge, PowerShell server file) to match the Mac. The copyright line, trademark notices and no-warranty notice were kept.
-- Program code and button behaviour were not changed.
+- Security fix: the browser page now opens only at a secret address made new on every run, so that other accounts on the same Mac cannot read the page or send run requests (`kit.py`, `dashboard.html`). What the buttons run was not changed.
 
 </details>
 
