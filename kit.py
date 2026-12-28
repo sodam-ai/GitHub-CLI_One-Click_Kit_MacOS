@@ -590,8 +590,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def setup(self):
         super().setup()
         self.connection.settimeout(5)
-    def reply(self,status,body=b'',mime='text/html; charset=utf-8'):
+    def reply(self,status,body=b'',mime='text/html; charset=utf-8',cookie=None):
         self.send_response(status)
+        if cookie:self.send_header('Set-Cookie',cookie)
         self.send_header('Cache-Control','no-store')
         self.send_header('Content-Type',mime)
         self.send_header('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; connect-src 'self'; form-action 'self'; base-uri 'none'")
@@ -599,17 +600,29 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if status==303:self.send_header('Location','/')
         self.end_headers()
         self.wfile.write(body)
+    def signed_in(self):
+        # 127.0.0.1은 같은 Mac의 모든 계정이 함께 쓰므로, 키트가 연 브라우저의 쿠키가 있어야 받는다.
+        want=('kit%d=%s'%(self.server.server_port,session)).encode()
+        return any(secrets.compare_digest(part.strip().encode(),want) for part in self.headers.get('Cookie','').split(';'))
     def do_GET(self):
+        global login
         if self.headers.get('Host')!=host:return self.reply(404)
-        if self.path=='/state':
+        path,_,query=self.path.partition('?')
+        cookie=None
+        if path=='/' and login and secrets.compare_digest(query.encode(),('t='+login).encode()):
+            login=None  # 처음 주소는 한 번만 쓸 수 있다.
+            cookie='kit%d=%s; HttpOnly; SameSite=Strict; Path=/'%(self.server.server_port,session)
+        elif not self.signed_in():
+            return self.reply(403,'이 화면은 키트가 연 브라우저에서만 볼 수 있습니다. 터미널에서 Control+C로 끝낸 뒤 다시 실행하세요.'.encode())
+        if path=='/state':
             data=dict(busy=busy,text=progress if busy else last,folder=folder.name if folder else '미선택',
                       installed=bool(find(CLI or 'brew')),recent=list(recent))
             return self.reply(200,json.dumps(data).encode(),'application/json')
-        if self.path!='/':return self.reply(404)
-        self.reply(200,page())
+        if path!='/':return self.reply(404)
+        self.reply(200,page(),cookie=cookie)
     def do_POST(self):
         global busy
-        if self.path!='/run' or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get_content_type()!='application/x-www-form-urlencoded':return self.reply(403)
+        if self.path!='/run' or self.headers.get('Host')!=host or self.headers.get('Origin')!='http://'+host or self.headers.get_content_type()!='application/x-www-form-urlencoded' or not self.signed_in():return self.reply(403)
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=512:raise ValueError()
@@ -636,10 +649,13 @@ if __name__=='__main__':
                 terminal()
                 sys.exit()
             host='127.0.0.1:'+str(server.server_port)
+            login=secrets.token_urlsafe(32)
+            session=secrets.token_urlsafe(32)
+            address='http://'+host+'/?t='+login
             threading.Thread(target=server.serve_forever,daemon=True).start()
-            print('http://'+host+' / 종료 Control+C · 창이 안 열리면 터미널.command를 사용하세요.')
+            print(address+' / 종료 Control+C · 창이 안 열리면 터미널.command를 사용하세요.')
             try:
-                if not webbrowser.open('http://'+host+'/'):
+                if not webbrowser.open(address):
                     server.shutdown()
                     terminal()
                 else:
