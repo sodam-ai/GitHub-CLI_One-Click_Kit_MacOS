@@ -1,0 +1,63 @@
+GitHub CLI One-Click Kit (macOS edition)
+Copyright 2026 SoDam AI Studio
+
+This product is licensed under the Apache License, Version 2.0 (see the
+LICENSE file). You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------------
+Origin
+--------------------------------------------------------------------------------
+
+This is the macOS edition of the Windows kit "GitHub CLI One-Click Kit"
+(https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit, Apache License 2.0,
+Copyright 2026 SoDam AI Studio). The code of this edition was written anew for
+macOS (zsh and Python 3).
+
+The dashboard server of the Windows kit follows the token, Host, CSP and
+lifetime handling of the dashboard server of
+https://github.com/sodam-ai/Dev_One-Click_Setting_Kit (Apache License 2.0,
+Copyright 2026 SoDam AI Studio). The macOS edition uses its own local web
+server, written in kit.py.
+
+--------------------------------------------------------------------------------
+Trademark and affiliation notice
+--------------------------------------------------------------------------------
+
+This kit is an UNOFFICIAL, third-party helper. It is NOT affiliated with,
+sponsored by, or endorsed by GitHub, Inc. or Apple Inc.
+
+"GitHub", "GitHub CLI", and the GitHub logo are trademarks or registered
+trademarks of GitHub, Inc. "Mac" and "macOS" are trademarks of Apple Inc.
+"Python" is a trademark of the Python Software Foundation. All other product
+names, logos, and brands are property of their respective owners. These names
+are used only to describe the software this kit works with.
+
+--------------------------------------------------------------------------------
+Third-party software
+--------------------------------------------------------------------------------
+
+This kit DOES NOT bundle or redistribute GitHub CLI (`gh`), Homebrew, Python,
+Git, or a web browser. It runs the copies installed on your own computer.
+
+- GitHub CLI (`gh`), developed by GitHub, Inc. - MIT License
+  https://github.com/cli/cli
+- Homebrew - BSD 2-Clause License
+  https://github.com/Homebrew/brew
+- Python - Python Software Foundation License
+  https://docs.python.org/3/license.html
+
+When you press the install button, this kit asks Homebrew to install GitHub CLI.
+The software is downloaded by Homebrew, not by files contained in this kit.
+Your use of GitHub CLI and of GitHub is governed by their own licenses and
+terms, not by this kit.
+
+The dashboard page is shown in the default web browser of your computer.
+
+--------------------------------------------------------------------------------
+No warranty
+--------------------------------------------------------------------------------
+
+This kit is provided "AS IS", without warranty of any kind. Use at your own risk.
+See Sections 7 and 8 of the LICENSE for the full disclaimer and limitation of
+liability.
