@@ -22,7 +22,7 @@ choose(initial);for(const b of modes)b.onclick=()=>{choose(b.dataset.mode);try{l
 const panel=document.querySelector('aside'), buttons=document.querySelector('fieldset');
 async function update(){
  try{
-  const response=await fetch('/state',{cache:'no-store',signal:typeof AbortSignal!=='undefined' && AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined});
+  const response=await fetch('state',{cache:'no-store',signal:typeof AbortSignal!=='undefined' && AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined});
   if(!response.ok)throw Error();
   const state=await response.json();
   panel.querySelector('pre').textContent=state.text;
