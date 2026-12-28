@@ -637,7 +637,7 @@ Click a group title to open it. `<…>` is a value you type in Terminal after pr
 
 1. `시작.command` finds Python 3.9 or later and runs `kit.py`.
 2. `kit.py` reads the 110 button definitions from `menu.json`.
-3. It starts a small **server reachable only from your own Mac** (`127.0.0.1`, random port) and opens the browser. `dashboard.html` is the frame of that page. The page can be viewed **only in the browser the kit opened**.
+3. It starts a small **server reachable only from your own Mac** (`127.0.0.1`, random port) and opens the browser. `dashboard.html` is the frame of that page. The page address contains **a long secret that is new on every run**.
 4. When you click a button the server checks the request and handles **one at a time**. Other buttons are locked meanwhile.
 5. It shows the target in Terminal, takes your confirmation and runs `gh` or `brew`.
 6. It reports the result in Terminal and on the page.
@@ -832,15 +832,15 @@ The repository also holds the Git settings files `.gitattributes` (keeps Mac lin
 ### Protections in the kit
 
 - The server listens only on `127.0.0.1`, on a random port each time.
-- Only the browser the kit opened can view the page. The first address (`?t=…`) works **once**; after that the browser is recognised by a temporary value stored in it (a cookie).
-- A run request is accepted only if that cookie, the address (Host), the origin and this run's temporary key all match.
+- The page address contains a secret made new on every run; requests without it are refused for the page, the status and run requests alike. The first address (`?t=…`) works **once** and leads straight to that secret address. No cookies are used.
+- A run request is accepted only if the secret address, Host, origin and this run's temporary key all match.
 - The page is restricted (CSP) from loading outside resources and is not cached.
 - Private keys are refused, and the **SHA-256 of the public key file** is shown before sending (it differs from the key fingerprint GitHub displays).
 - Python runs in isolated mode (`-I`).
 
 ### Limits and cautions
 
-- It cannot stop **other programs running under your own account**. The page keeps the folder name and recent results, so on a shared Mac quit with `Control + C` when done. Changes proceed only **when a confirmation word is typed into your Terminal**.
+- **Other programs or browser extensions running under your own account** can learn the address, so it cannot stop them. The page keeps the folder name and recent results, so on a shared Mac quit with `Control + C` when done. Changes proceed only **when a confirmation word is typed into your Terminal**.
 - Tokens and API responses remain in the **Terminal scrollback**.
 - Backups are not encrypted and are not deleted automatically. Do not share them.
 - **Button 107 (direct command)**, extensions and aliases get none of the kit's target checks or backups. Use only commands you understand.
@@ -928,7 +928,7 @@ The **first English error line** in Terminal is the most accurate clue. Hide tok
 | `permission denied` or execute permission error | Execute permission lost | `zsh 시작.command` or `chmod +x 시작.command 터미널.command` |
 | `Python 3.9 이상이 필요합니다` (Python 3.9+ required) | Python missing or old, or in a place the kit does not search | [Installation step 1](#step-1-check-python) |
 | Browser does not open | Default browser problem | If the numbered list appears in Terminal, just use it (the address is closed then). If there is only the `http://127.0.0.1:…` line, copy the **whole** address including the part after `?t=` and open it yourself |
-| `이 화면은 키트가 연 브라우저에서만 볼 수 있습니다` (only the browser the kit opened may view this page) | The first address was already used, or it was opened in another browser | Quit with `Control + C` in Terminal and run the kit again |
+| `키트가 연 화면의 주소가 아닙니다` (this is not the address of the page the kit opened) | The first address was already used, or only part of the address was copied | Quit with `Control + C` in Terminal and run the kit again |
 | `Homebrew가 필요합니다` (Homebrew required) | No `brew` | [Installation step 2](#step-2-check-or-install-homebrew) |
 | `설치 메뉴를 먼저 확인하세요` (check the install menu first) | `gh` not found | Button 3, then button 1 |
 | `먼저 실습 폴더를 선택하세요` (choose a practice folder first) | No folder chosen (reset on every start) | Button 2 |
