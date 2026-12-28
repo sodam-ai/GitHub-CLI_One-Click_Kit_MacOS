@@ -986,7 +986,7 @@ git config --global --unset-all credential.https://gist.github.com.helper
 - 한국어 `README.md`와 영어 `README.en.md`를 추가했습니다.
 - 화면 사진 3장을 `docs/images/`에 추가했습니다.
 - `NOTICE`의 Windows 전용 설명(winget, Scoop, Edge, PowerShell 서버 파일)을 Mac 사실에 맞게 고쳤습니다. 저작권 표기와 상표·무보증 고지는 유지했습니다.
-- 프로그램 코드와 버튼 동작은 바꾸지 않았습니다.
+- 보안 수정: 브라우저 화면을 실행할 때마다 새로 만드는 비밀 주소에서만 열리게 했습니다. 같은 Mac의 다른 계정이 화면을 읽거나 실행 요청을 보내지 못하게 하기 위한 것입니다(`kit.py`, `dashboard.html`). 버튼이 실행하는 작업은 바꾸지 않았습니다.
 
 </details>
 
