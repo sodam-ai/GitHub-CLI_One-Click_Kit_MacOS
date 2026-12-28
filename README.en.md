@@ -133,12 +133,12 @@ Choose one of two ways. Either way, keep the folder **whole**. A single file mov
 
 ### Way 1 From GitHub
 
-1. Open the repository [sodam-ai/GitHub-CLI_One-Click_Kit_MacOS](https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS).
-2. Click the green **`Code`** button → **`Download ZIP`**.
+1. Open the [latest release](https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS/releases/latest).
+2. Under **Assets** at the bottom, click **`GitHub-CLI_One-Click_Kit_MacOS.zip`** (not `Source code`).
 3. Double-click the downloaded ZIP in Finder to unzip it (some browsers unzip it for you).
-4. The whole **`GitHub-CLI_One-Click_Kit_MacOS-main` folder** is the kit.
+4. The whole **`GitHub-CLI_One-Click_Kit_MacOS` folder** is the kit.
 
-If Git is already installed, you can also get it in Terminal:
+For newer content that is not in a release yet, use the green **`Code`** → **`Download ZIP`** on the [repository front page](https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS) (the folder name then ends in `-main`). If Git is already installed, you can also get it in Terminal:
 
 ```bash
 git clone https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS.git
@@ -978,6 +978,15 @@ The kit itself may be used commercially if you follow Apache 2.0. Also check the
 ## Change summary
 
 The Git history of this repository starts with the first upload on 2026-12-28. Earlier items list only what can be confirmed from `변경사항.txt` (change notes) in the distribution ZIP.
+
+<details>
+<summary>2026-12-29 · v3.0.0, first release</summary>
+
+- Published `v3.0.0` on GitHub Releases with `GitHub-CLI_One-Click_Kit_MacOS.zip` for download.
+- Changed the download steps in the README to start from Releases.
+- Includes the access security fix of 2026-12-28. It has not been tested on a real Mac yet.
+
+</details>
 
 <details>
 <summary>2026-12-28 · Documentation and GitHub upload</summary>

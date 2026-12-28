@@ -133,12 +133,12 @@ GitHub 또는 Apple의 **공식 도구가 아닙니다.**
 
 ### 방법 1. GitHub에서 받기
 
-1. 저장소 [sodam-ai/GitHub-CLI_One-Click_Kit_MacOS](https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS)를 엽니다.
-2. 초록색 **`Code`** 버튼 → **`Download ZIP`** 을 누릅니다.
+1. [Releases의 최신 판](https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS/releases/latest)을 엽니다.
+2. 아래쪽 **Assets**에서 **`GitHub-CLI_One-Click_Kit_MacOS.zip`** 을 눌러 받습니다(`Source code`가 아닙니다).
 3. 받은 ZIP을 Finder에서 더블클릭해 풉니다(브라우저가 자동으로 풀어 주기도 합니다).
-4. 생긴 **`GitHub-CLI_One-Click_Kit_MacOS-main` 폴더 전체**가 이 키트입니다.
+4. 생긴 **`GitHub-CLI_One-Click_Kit_MacOS` 폴더 전체**가 이 키트입니다.
 
-Git이 이미 설치되어 있다면 터미널에서 이렇게 받아도 됩니다.
+아직 Release에 담기지 않은 최신 내용은 [저장소 첫 화면](https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS)의 초록색 **`Code`** → **`Download ZIP`** 으로 받습니다(폴더 이름 끝에 `-main`이 붙습니다). Git이 이미 설치되어 있다면 터미널에서 이렇게 받아도 됩니다.
 
 ```bash
 git clone https://github.com/sodam-ai/GitHub-CLI_One-Click_Kit_MacOS.git
@@ -978,6 +978,15 @@ git config --global --unset-all credential.https://gist.github.com.helper
 ## 업데이트 내용 요약
 
 이 저장소의 Git 이력은 2026-12-28 첫 등록부터입니다. 그 전의 내용은 배포 ZIP의 `변경사항.txt`에서 확인되는 것만 적었습니다.
+
+<details>
+<summary>2026-12-29 · v3.0.0 첫 Release</summary>
+
+- GitHub Releases에 `v3.0.0`과 받기용 `GitHub-CLI_One-Click_Kit_MacOS.zip`을 올렸습니다.
+- README의 받는 방법을 Releases 기준으로 바꿨습니다.
+- 2026-12-28의 접속 보안 수정이 들어 있습니다. 실제 Mac에서는 아직 시험하지 않았습니다.
+
+</details>
 
 <details>
 <summary>2026-12-28 · 문서 정리와 GitHub 등록</summary>
