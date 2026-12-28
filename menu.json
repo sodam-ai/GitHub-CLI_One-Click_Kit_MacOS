@@ -1,0 +1,557 @@
+{
+  "name": "GitHub",
+  "cli": "gh",
+  "actions": [
+    [
+      "시작",
+      "설치 경로 점검",
+      "doctor"
+    ],
+    [
+      "시작",
+      "실습 폴더 선택",
+      "folder"
+    ],
+    [
+      "설치와 점검",
+      "설치",
+      "brew install gh"
+    ],
+    [
+      "설치와 점검",
+      "업데이트",
+      "brew upgrade gh"
+    ],
+    [
+      "설치와 점검",
+      "버전",
+      "--version"
+    ],
+    [
+      "설치와 점검",
+      "로그인",
+      "auth login --web"
+    ],
+    [
+      "설치와 점검",
+      "계정 확인",
+      "auth status"
+    ],
+    [
+      "설치와 점검",
+      "계정 전환",
+      "auth switch"
+    ],
+    [
+      "설치와 점검",
+      "로그아웃",
+      "auth logout"
+    ],
+    [
+      "저장소",
+      "첫 저장소 만들기",
+      "repo create"
+    ],
+    [
+      "저장소",
+      "복제",
+      "~repo clone ?소유자/저장소"
+    ],
+    [
+      "저장소",
+      "내 목록",
+      "repo list"
+    ],
+    [
+      "저장소",
+      "현재 저장소",
+      "~repo view"
+    ],
+    [
+      "저장소",
+      "브라우저로 열기",
+      "~browse"
+    ],
+    [
+      "저장소",
+      "포크",
+      "~repo fork"
+    ],
+    [
+      "저장소",
+      "동기화",
+      "~repo sync"
+    ],
+    [
+      "조회",
+      "풀 리퀘스트",
+      "~pr list"
+    ],
+    [
+      "조회",
+      "이슈",
+      "~issue list"
+    ],
+    [
+      "조회",
+      "릴리스",
+      "~release list"
+    ],
+    [
+      "조회",
+      "Actions",
+      "~run list"
+    ],
+    [
+      "풀 리퀘스트",
+      "만들기",
+      "~pr create"
+    ],
+    [
+      "풀 리퀘스트",
+      "상세",
+      "~pr view ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "코드 비교",
+      "~pr diff ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "체크아웃",
+      "~pr checkout ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "검사",
+      "~pr checks ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "리뷰",
+      "~pr review ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "준비 완료",
+      "~pr ready ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "닫기",
+      "~pr close ?번호"
+    ],
+    [
+      "풀 리퀘스트",
+      "다시 열기",
+      "~pr reopen ?번호"
+    ],
+    [
+      "원격 변경",
+      "병합",
+      "~pr merge ?번호"
+    ],
+    [
+      "원격 변경",
+      "이슈 옮기기",
+      "~issue transfer ?번호 ?소유자/저장소"
+    ],
+    [
+      "원격 변경",
+      "릴리스 만들기",
+      "~release create ?태그"
+    ],
+    [
+      "원격 변경",
+      "워크플로 실행",
+      "~workflow run ?파일명"
+    ],
+    [
+      "이슈",
+      "새 이슈",
+      "~issue create"
+    ],
+    [
+      "이슈",
+      "내용",
+      "~issue view ?번호"
+    ],
+    [
+      "이슈",
+      "편집",
+      "~issue edit ?번호"
+    ],
+    [
+      "이슈",
+      "댓글",
+      "~issue comment ?번호"
+    ],
+    [
+      "이슈",
+      "닫기",
+      "~issue close ?번호"
+    ],
+    [
+      "이슈",
+      "다시 열기",
+      "~issue reopen ?번호"
+    ],
+    [
+      "이슈",
+      "고정",
+      "~issue pin ?번호"
+    ],
+    [
+      "이슈",
+      "라벨",
+      "~label list"
+    ],
+    [
+      "이슈",
+      "라벨 추가",
+      "~label create ?이름"
+    ],
+    [
+      "Gist",
+      "내 코드 조각",
+      "gist list"
+    ],
+    [
+      "Gist",
+      "보기",
+      "gist view ?ID"
+    ],
+    [
+      "Gist",
+      "새 코드 조각",
+      "~gist create ?파일"
+    ],
+    [
+      "Gist",
+      "수정",
+      "gist edit ?ID"
+    ],
+    [
+      "Gist",
+      "복제",
+      "~gist clone ?ID"
+    ],
+    [
+      "릴리스와 자동화",
+      "버전 상세",
+      "~release view ?태그"
+    ],
+    [
+      "릴리스와 자동화",
+      "파일 받기",
+      "~release download ?태그"
+    ],
+    [
+      "릴리스와 자동화",
+      "릴리스 제목 변경",
+      "~release edit ?태그 --title ?제목"
+    ],
+    [
+      "릴리스와 자동화",
+      "실행 상세",
+      "~run view ?번호"
+    ],
+    [
+      "릴리스와 자동화",
+      "로그",
+      "~run view ?번호 --log"
+    ],
+    [
+      "릴리스와 자동화",
+      "관찰",
+      "~run watch ?번호"
+    ],
+    [
+      "릴리스와 자동화",
+      "재시도",
+      "~run rerun ?번호"
+    ],
+    [
+      "릴리스와 자동화",
+      "취소",
+      "~run cancel ?번호"
+    ],
+    [
+      "릴리스와 자동화",
+      "결과 받기",
+      "~run download ?번호"
+    ],
+    [
+      "키와 확장",
+      "SSH 목록",
+      "ssh-key list"
+    ],
+    [
+      "키와 확장",
+      "GPG 목록",
+      "gpg-key list"
+    ],
+    [
+      "키와 확장",
+      "확장 목록",
+      "extension list"
+    ],
+    [
+      "키와 확장",
+      "확장 설치",
+      "extension install ?소유자/확장"
+    ],
+    [
+      "키와 확장",
+      "확장 업데이트",
+      "extension upgrade --all"
+    ],
+    [
+      "설정",
+      "설정 목록",
+      "config list"
+    ],
+    [
+      "설정",
+      "값 읽기",
+      "config get ?항목"
+    ],
+    [
+      "설정",
+      "편집기 설정",
+      "config set editor ?편집기"
+    ],
+    [
+      "설정",
+      "별칭 목록",
+      "alias list"
+    ],
+    [
+      "설정",
+      "별칭 만들기",
+      "alias set ?이름 ?gh_하위명령"
+    ],
+    [
+      "검색",
+      "저장소 검색",
+      "search repos ?검색어"
+    ],
+    [
+      "검색",
+      "이슈 검색",
+      "search issues ?검색어"
+    ],
+    [
+      "검색",
+      "PR 검색",
+      "search prs ?검색어"
+    ],
+    [
+      "검색",
+      "코드 검색",
+      "search code ?검색어"
+    ],
+    [
+      "검색",
+      "커밋 검색",
+      "search commits ?검색어"
+    ],
+    [
+      "Codespaces와 API",
+      "목록",
+      "codespace list"
+    ],
+    [
+      "Codespaces와 API",
+      "만들기",
+      "~codespace create"
+    ],
+    [
+      "Codespaces와 API",
+      "연결",
+      "codespace ssh"
+    ],
+    [
+      "Codespaces와 API",
+      "내 계정 API",
+      "api user"
+    ],
+    [
+      "Codespaces와 API",
+      "API 도움말",
+      "api --help"
+    ],
+    [
+      "Codespaces와 API",
+      "전체 도움말",
+      "--help"
+    ],
+    [
+      "삭제",
+      "이슈 라벨 삭제",
+      "~label delete ?이름"
+    ],
+    [
+      "삭제",
+      "Gist 삭제",
+      "gist delete ?ID"
+    ],
+    [
+      "삭제",
+      "릴리스 삭제",
+      "~release delete ?태그"
+    ],
+    [
+      "삭제",
+      "확장 제거",
+      "extension remove ?이름"
+    ],
+    [
+      "삭제",
+      "별칭 삭제",
+      "alias delete ?이름"
+    ],
+    [
+      "삭제",
+      "CLI 제거",
+      "brew uninstall gh"
+    ],
+    [
+      "계정과 설정",
+      "기업 호스트 로그인",
+      "auth login --hostname ?호스트"
+    ],
+    [
+      "계정과 설정",
+      "인증 갱신",
+      "auth refresh"
+    ],
+    [
+      "계정과 설정",
+      "토큰 표시 주의",
+      "auth token"
+    ],
+    [
+      "계정과 설정",
+      "설정 변경",
+      "config set ?이름 ?값"
+    ],
+    [
+      "계정과 설정",
+      "별칭 가져오기",
+      "~alias import ?파일"
+    ],
+    [
+      "저장소",
+      "다른 저장소 보기",
+      "repo view ?소유자/저장소"
+    ],
+    [
+      "저장소",
+      "다른 저장소 포크",
+      "~repo fork ?소유자/저장소"
+    ],
+    [
+      "원격 변경",
+      "SSH 공개키 등록",
+      "ssh-key add ?공개키_절대경로"
+    ],
+    [
+      "원격 변경",
+      "GPG 공개키 등록",
+      "gpg-key add ?공개키_절대경로"
+    ],
+    [
+      "원격 변경",
+      "저장소 이름 변경",
+      "repo rename ?새이름 -R ?소유자/저장소"
+    ],
+    [
+      "원격 변경",
+      "저장소 보관",
+      "repo archive ?소유자/저장소"
+    ],
+    [
+      "원격 변경",
+      "Codespace 중지",
+      "codespace stop -c ?이름"
+    ],
+    [
+      "삭제",
+      "저장소 영구 삭제",
+      "repo delete ?소유자/저장소"
+    ],
+    [
+      "삭제",
+      "SSH 키 삭제",
+      "ssh-key delete ?키ID"
+    ],
+    [
+      "삭제",
+      "GPG 키 삭제",
+      "gpg-key delete ?키ID"
+    ],
+    [
+      "삭제",
+      "Codespace 삭제",
+      "codespace delete -c ?이름"
+    ],
+    [
+      "공개",
+      "공개 Gist 생성",
+      "~gist create ?파일 --public"
+    ],
+    [
+      "Codespaces와 API",
+      "VS Code 연결",
+      "codespace code -c ?이름"
+    ],
+    [
+      "Codespaces와 API",
+      "로그 보기",
+      "codespace logs -c ?이름"
+    ],
+    [
+      "Codespaces와 API",
+      "호출 한도",
+      "api /rate_limit"
+    ],
+    [
+      "Codespaces와 API",
+      "GET 요청",
+      "api:GET"
+    ],
+    [
+      "Codespaces와 API",
+      "POST 요청",
+      "api:POST"
+    ],
+    [
+      "Codespaces와 API",
+      "GraphQL 요청",
+      "api:graphql"
+    ],
+    [
+      "고급",
+      "직접 명령",
+      "~direct"
+    ],
+    [
+      "설정 관리",
+      "설정 백업",
+      "care:backup"
+    ],
+    [
+      "설정 관리",
+      "설정·확장·상태 선택 정리",
+      "care:ghdata"
+    ],
+    [
+      "도움말",
+      "오류별 해결 방법",
+      "help-errors"
+    ]
+  ],
+  "flow": "설치 → 로그인 → 계정 확인 → 실습 폴더 선택 → 복제 → 복제한 폴더 다시 선택 → 이슈"
+}
